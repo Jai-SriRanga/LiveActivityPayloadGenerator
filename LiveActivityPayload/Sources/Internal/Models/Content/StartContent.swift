@@ -16,6 +16,7 @@ public struct StartActivityContent: ActivityPushNotificationContent {
     public let attributes: [String: Any]
     public let staleDate: Date?
     public let alert: PushNotificationAlert?
+    public let dismissalDate: Date?
 
     enum CodingKeys: String, CodingKey {
         case timestamp
@@ -25,6 +26,7 @@ public struct StartActivityContent: ActivityPushNotificationContent {
         case attributes
         case staleDate = "stale-date"
         case alert
+        case dismissalDate = "dismissal-date"
     }
     
     public init(
@@ -33,7 +35,8 @@ public struct StartActivityContent: ActivityPushNotificationContent {
         attributesType: String,
         attributes: [String: Any],
         staleDate: Date? = nil,
-        alert: PushNotificationAlert? = nil
+        alert: PushNotificationAlert? = nil,
+        dismissalDate : Date? = nil
     ) {
         self.timestamp = timestamp
         self.contentState = contentState
@@ -41,6 +44,7 @@ public struct StartActivityContent: ActivityPushNotificationContent {
         self.attributes = attributes
         self.staleDate = staleDate
         self.alert = alert
+        self.dismissalDate = dismissalDate
     }
     
     public func encode(to encoder: Encoder) throws {
@@ -73,6 +77,7 @@ public struct StartActivityContent: ActivityPushNotificationContent {
         attributes = attributesValue.value as? [String: Any] ?? [:]
         
         staleDate = try container.decodeIfPresent(Date.self, forKey: .staleDate)
+        dismissalDate = try container.decodeIfPresent(Date.self, forKey: .dismissalDate)
         alert = try container.decodeIfPresent(PushNotificationAlert.self, forKey: .alert)
     }
 }

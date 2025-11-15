@@ -96,7 +96,8 @@ public class PayloadGenerator {
                 attributesType: attributesType,
                 attributes: parsedAttributes,
                 staleDate: staleDate,
-                alert: alert
+                alert: alert,
+                dismissalDate: dismissalDate
             )
             
         case .end:
